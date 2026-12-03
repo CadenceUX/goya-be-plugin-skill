@@ -1,5 +1,15 @@
 # CHANGELOG — goya-be-plugin
 
+## [1.4.3] — 2026-12-04
+
+Claris ADK 0.18.0. No catalog change.
+
+### Changed
+
+- Under Claris's ADK 0.18: the `filemaker` engine reads plug-ins only from FileMaker Pro 26's
+  Extensions folders; `filemaker --plugin-status`, `FMADK_PLUGINS_SKIP` for a plug-in that hangs,
+  and `filemaker --harvest-plugins` to check the catalog against the installed version.
+
 ## [1.4.2] — 2026-11-18
 
 Data check against the live docs, using `cadenceux-skill-creator` 2.4.0. Plugin still 5.1.0.6.

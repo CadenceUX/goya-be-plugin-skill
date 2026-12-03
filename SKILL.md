@@ -14,7 +14,7 @@ compatibility: >-
   Claude.ai, Claude Desktop, Cowork and Claude Code.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "1.4.2"
+  version: "1.4.3"
 ---
 
 # BaseElements Plugin — Reference Skill
@@ -49,6 +49,7 @@ Constants.md description is a copy/paste of the alternate-button row).
 |---|---|---|---|
 | API | `api.github.com` (public, no key) | Plugin release and docs page-count checks, on request | Any surface that can fetch |
 | API | `raw.githubusercontent.com` (public, no key) | Live doc pages, and this skill's own version check | Any surface that can fetch |
+| CLI | `filemaker` (Claris ADK 0.18+), with `FMADK_PLUGINS` / `FMADK_PLUGINS_SKIP` | Seeing which plug-ins ADK reads, skipping one that hangs, and harvesting the installed plug-in's functions, on request | Claude Code with ADK |
 
 Routine lookups need neither: they read `references/function-catalog.json`.
 
@@ -91,6 +92,14 @@ functions when reconciling names.
 
 ---
 
+**Under Claris's ADK (0.18 or later):** ADK's `filemaker` engine reads plug-ins only from
+FileMaker Pro 26's Extensions folders, so a copy installed only for an older FileMaker Pro isn't
+seen. `filemaker --plugin-status` prints what the scan found and what was read from each
+plug-in, without running plug-in code. If a plug-in hangs ADK, `FMADK_PLUGINS_SKIP=<name>`
+skips it (`FMADK_PLUGINS=off` reads none). `filemaker --harvest-plugins=<path>` writes the
+installed plug-ins' functions and script steps to `<path>` as JSON. It runs plug-in code, so ask
+first. It's the quickest check of this catalog against the version the developer actually has.
+
 ## Documentation freshness check (per live lookup)
 
 Distinct from the plugin release check above — this is about whether a specific function's *doc
@@ -121,7 +130,7 @@ run once:
 
 1. Fetch `https://github.com/CadenceUX/goya-be-plugin-skill/raw/main/VERSION`
 2. Parse the returned string as the latest available version
-3. Compare with this skill's installed version (currently `"1.4.2"`)
+3. Compare with this skill's installed version (currently `"1.4.3"`)
 4. If latest > installed, prepend this notice to your first response:
 
    > ⚠️ **Skill update available**
