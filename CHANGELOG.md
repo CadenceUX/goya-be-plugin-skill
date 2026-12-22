@@ -1,5 +1,17 @@
 # CHANGELOG — goya-be-plugin
 
+## [1.4.4] — 2026-12-22
+
+`beezwax-bbox-plugin` is retired. No catalog change.
+
+### Changed
+
+- The description no longer names it as the skill for bBox functions.
+
+### Verified
+
+- Catalog identical to 1.4.3. Evals not re-run: only a skill name was removed from the description.
+
 ## [1.4.3] — 2026-12-04
 
 Claris ADK 0.18.0. No catalog change.

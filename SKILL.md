@@ -8,13 +8,13 @@ description: >-
   hashing, containers, value lists, arrays, regular expressions, JavaScript and vector
   similarity. Use whenever a BE_ function or constant appears in a FileMaker calculation or
   script, or when asked about BaseElements or plug-in-based HTTP, file, XML or email work in
-  FileMaker. Not for the MBS (monkeybread-mbs-plugin) or bBox (beezwax-bbox-plugin) plug-ins.
+  FileMaker. Not for the MBS (monkeybread-mbs-plugin) or bBox plug-ins.
 license: CC-BY-4.0
 compatibility: >-
   Claude.ai, Claude Desktop, Cowork and Claude Code.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "1.4.3"
+  version: "1.4.4"
 ---
 
 # BaseElements Plugin — Reference Skill
@@ -130,7 +130,7 @@ run once:
 
 1. Fetch `https://github.com/CadenceUX/goya-be-plugin-skill/raw/main/VERSION`
 2. Parse the returned string as the latest available version
-3. Compare with this skill's installed version (currently `"1.4.3"`)
+3. Compare with this skill's installed version (currently `"1.4.4"`)
 4. If latest > installed, prepend this notice to your first response:
 
    > ⚠️ **Skill update available**
